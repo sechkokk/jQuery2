@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи | jQuery</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7eaf3;
+            margin: 0;
+            padding: 50px 20px;
+        }
+
+        .container {
+            width: 400px;
+            max-width: 100%;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(150, 100, 140, 0.15);
+        }
+
+        h1 {
+            color: #80547d;
+            text-align: center;
+            font-size: 25px;
+        }
+
+        p {
+            color: #a28da0;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #665367;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e3d3e3;
+            border-radius: 7px;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #b887b5;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #b887b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #986c99;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            text-align: center;
+            color: #80547d;
+            background: #f8edf6;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error {
+            border: 2px solid #e46b75;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Форма приветствия</h1>
+
+        <p>Заполните данные ниже</p>
+
+        <form id="myForm">
+
+            <label for="name">Имя</label>
+            <input type="text" id="name" placeholder="Введите ваше имя">
+
+            <label for="password">Пароль</label>
+            <input type="password" id="password" placeholder="Введите пароль">
+
+            <button type="submit">Отправить</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Проверка имени при потере фокуса
+            $("#name").blur(function() {
+
+                if ($(this).val().trim() === "") {
+                    $(this).addClass("error");
+                } else {
+                    $(this).removeClass("error");
+                }
+
+            });
+
+            // Обработка отправки формы
+            $("#myForm").submit(function(event) {
+
+                event.preventDefault();
+
+                let name = $("#name").val().trim();
+
+                if (name === "") {
+                    $("#name").addClass("error");
+                    $("#name").focus();
+                    $("#result").hide();
+                } else {
+                    $("#name").removeClass("error");
+
+                    $("#result").text("Привет, " + name + "!")
+                                .show();
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
